@@ -59,7 +59,7 @@ class LLMExecutor(BaseExecutor):
             lookup_data, dedup_values = await self._lookup_datatable(lookup_table_id, columns, lookup_limit)
             variables["datatable"] = lookup_data
 
-        model = config.get("model", "gpt-4o-mini")
+        model = config.get("model", "gpt-5.4-mini")
         provider = config.get("provider", "")
         system_prompt = resolve_variables(config.get("system_prompt", ""), variables)
         user_prompt = resolve_variables(config.get("user_prompt", ""), variables)
@@ -184,7 +184,8 @@ class LLMExecutor(BaseExecutor):
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
                     ],
-                    "temperature": temperature,
+                    # GPT-5 family rejects temperature; use low reasoning instead
+                    **({"reasoning_effort": "low"} if model.startswith("gpt-5") else {"temperature": temperature}),
                 },
             )
             response.raise_for_status()

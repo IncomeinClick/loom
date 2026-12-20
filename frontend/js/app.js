@@ -633,14 +633,13 @@ Alpine.data('pagesList', () => ({
         stepFormOutputVar: '',
         // Config fields (flat — avoids nested reactivity issues)
         cfgProvider: 'openai',
-        cfgModel: 'gpt-4o-mini',
+        cfgModel: 'gpt-5.4-mini',
         _modelOptions: {
             openai: [
-                { id: 'gpt-4o-mini', label: 'GPT-4o Mini' },
-                { id: 'gpt-4o', label: 'GPT-4o' },
-                { id: 'gpt-4.1-nano', label: 'GPT-4.1 Nano (fastest)' },
-                { id: 'gpt-4.1-mini', label: 'GPT-4.1 Mini' },
-                { id: 'gpt-4.1', label: 'GPT-4.1' },
+                { id: 'gpt-5.4-mini', label: 'GPT-5.4 Mini' },
+                { id: 'gpt-5.4-nano', label: 'GPT-5.4 Nano (fastest)' },
+                { id: 'gpt-5.4', label: 'GPT-5.4' },
+                { id: 'gpt-5.5', label: 'GPT-5.5' },
                 { id: 'gpt-5-nano', label: 'GPT-5 Nano' },
                 { id: 'gpt-5-mini', label: 'GPT-5 Mini' },
                 { id: 'gpt-5', label: 'GPT-5' },
@@ -704,7 +703,7 @@ Alpine.data('pagesList', () => ({
             const cfg = config || {};
             if (type === 'llm') {
                 this.cfgProvider = cfg.provider || 'openai';
-                this.cfgModel = cfg.model || 'gpt-4o-mini';
+                this.cfgModel = cfg.model || 'gpt-5.4-mini';
                 this.cfgSystemPrompt = cfg.system_prompt || '';
                 this.cfgUserPrompt = cfg.user_prompt || '';
                 this.cfgLookupTableId = cfg.lookup_table_id || '';
@@ -942,7 +941,7 @@ Alpine.data('pagesList', () => ({
         // --- Step modal CRUD ---
         _resetFormFields() {
             this.cfgProvider = 'openai';
-            this.cfgModel = 'gpt-4o-mini';
+            this.cfgModel = 'gpt-5.4-mini';
             this.cfgSystemPrompt = '';
             this.cfgUserPrompt = '';
             this.cfgLookupTableId = '';
@@ -1020,7 +1019,7 @@ Alpine.data('pagesList', () => ({
                 this.cfgProvider = m.startsWith('gemini') ? 'gemini' : m.startsWith('claude') ? 'anthropic' : 'openai';
             }
             const providerModels = this._modelOptions[this.cfgProvider] || [];
-            const savedModel = cfg.model || 'gpt-4o-mini';
+            const savedModel = cfg.model || 'gpt-5.4-mini';
             this.cfgModel = providerModels.find(m => m.id === savedModel) ? savedModel : (providerModels[0]?.id || savedModel);
             this.cfgSystemPrompt = cfg.system_prompt || '';
             this.cfgUserPrompt = cfg.user_prompt || '';
