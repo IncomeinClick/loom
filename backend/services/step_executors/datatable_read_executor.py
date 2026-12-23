@@ -16,15 +16,16 @@ class DataTableReadExecutor(BaseExecutor):
     async def execute(self, config: dict, variables: dict) -> str:
         table_id = resolve_variables(config.get("table_id", ""), variables)
         filter_column = config.get("filter_column", "")
-        filter_mode = config.get("filter_mode", "")  # empty, not_empty, equals, not_equals
+        filter_mode = config.get("filter_mode") or "empty"  # empty, not_empty, equals, not_equals
         filter_value = resolve_variables(config.get("filter_value", ""), variables)
         limit = int(config.get("limit", 1))
 
-        # Fetch rows from table
+        # Fetch rows from table, newest first: videos add rows faster than images use
+        # them, so oldest-first served content that was months out of date
         result = await self.db.execute(
             select(DataRow)
             .where(DataRow.datatable_id == table_id)
-            .order_by(DataRow.created_at)
+            .order_by(DataRow.created_at.desc())
         )
         rows = result.scalars().all()
 

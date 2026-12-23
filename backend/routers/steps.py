@@ -10,6 +10,7 @@ from backend.exceptions import NotFoundError, ValidationError
 from backend.models.workflow import Workflow
 from backend.models.step import Step
 from backend.schemas.step import StepCreate, StepUpdate, StepResponse, StepReorder, PromptUpdate, PromptResponse
+from backend.services.forecast_period import forecast_variables
 from backend.services.json_sync import export_workflow
 from backend.services.step_executors import EXECUTOR_MAP, DB_EXECUTOR_TYPES
 from backend.services.notification_service import notify_activity
@@ -204,7 +205,7 @@ async def test_step(
         executor = executor_cls()
 
     try:
-        output = await executor.execute(config, dict(body.variables))
+        output = await executor.execute(config, {**forecast_variables(), **body.variables})
         return {"status": "success", "output": output}
     except Exception as e:
         return {"status": "error", "error": str(e)}

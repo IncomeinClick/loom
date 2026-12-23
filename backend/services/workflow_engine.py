@@ -17,6 +17,7 @@ from backend.database import async_session
 from backend.models.execution import Execution, StepOutput
 from backend.models.step import Step
 from backend.models.workflow import Workflow
+from backend.services.forecast_period import forecast_variables
 from backend.services.step_executors import EXECUTOR_MAP, DB_EXECUTOR_TYPES
 from backend.services.notification_service import notify_error
 
@@ -119,8 +120,8 @@ async def run_workflow(
                 "step_count": len(steps),
             })
 
-            # Accumulated variables from step outputs
-            variables: dict = {}
+            # Accumulated variables from step outputs, seeded with the forecast period
+            variables: dict = forecast_variables()
 
             # Execute each step
             for i, step in enumerate(steps):
